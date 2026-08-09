@@ -18,3 +18,6 @@ Proyecto integrador de evaluación sobre flujo de trabajo profesional, control d
 - **Should Have:** RF3, RNF1 (Importantes para uso óptimo, pero la app funciona sin ellos).
 - **Could Have:** Filtros por etiquetas y recordatorios.
 - **Won't Have:** Colaboración en tiempo real (Postergado para iteraciones futuras).
+
+## Estado del Desarrollo
+Trabajando en la versión beta dentro de la rama desarrollo.
