@@ -1,13 +1,14 @@
-let tasks = JSON.parse(localStorage.getItem('tasks_v1')) || [
-    { id: 1, text: 'Configurar entorno de desarrollo en VS Code', priority: 'alta', completed: true },
-    { id: 2, text: 'Inicializar repositorio local con Git', priority: 'media', completed: true },
-    { id: 3, text: 'Probar orquestación y despliegue web', priority: 'alta', completed: false }
+// Carga de estado desde LocalStorage con fallback inicial
+let tasks = JSON.parse(localStorage.getItem('tasks_pro_v1')) || [
+    { id: 1, text: 'Definir requisitos funcionales y técnica MoSCoW', priority: 'alta', completed: true },
+    { id: 2, text: 'Inicializar repositorio local y configurar .gitignore', priority: 'media', completed: true },
+    { id: 3, text: 'Probar orquestación y despliegue continuo', priority: 'alta', completed: false }
 ];
 
 let currentFilter = 'all';
 
 function saveTasks() {
-    localStorage.setItem('tasks_v1', JSON.stringify(tasks));
+    localStorage.setItem('tasks_pro_v1', JSON.stringify(tasks));
 }
 
 function renderTasks() {
@@ -32,12 +33,14 @@ function renderTasks() {
         li.className = `task-item ${task.completed ? 'completed' : ''}`;
 
         li.innerHTML = `
-            <div class="task-left">
-                <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${task.id})">
+            <div class="task-content">
+                <input type="checkbox" class="custom-checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${task.id})">
                 <span class="task-text">${escapeHtml(task.text)}</span>
-                <span class="priority-tag priority-${task.priority}">${task.priority}</span>
+                <span class="priority-badge priority-${task.priority}">${task.priority}</span>
             </div>
-            <button class="btn-delete" onclick="deleteTask(${task.id})" title="Eliminar">&times;</button>
+            <button class="btn-icon" onclick="deleteTask(${task.id})" title="Eliminar tarea">
+                <i class="fa-solid fa-trash-can"></i>
+            </button>
         `;
 
         taskList.appendChild(li);
@@ -102,4 +105,5 @@ document.getElementById('taskInput').addEventListener('keypress', function (e) {
     }
 });
 
+// Renderizado inicial al cargar la página
 renderTasks();
